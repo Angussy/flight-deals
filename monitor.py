@@ -63,3 +63,4 @@ def check_deals():
 
 if __name__ == "__main__":
     check_deals()
+    send_telegram("✅ 測試成功！機票監察正常運行中")
