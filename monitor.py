@@ -32,12 +32,14 @@ HEADERS = {
 
 def send_telegram(message):
     url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
-    requests.post(url, data={
+    r = requests.post(url, data={
         "chat_id": TG_CHAT_ID,
         "text": message,
         "parse_mode": "HTML",
         "disable_web_page_preview": False
     }, timeout=10)
+    print("Telegram 回覆:", r.status_code, r.text)
+    r.raise_for_status()
 
 def check_deals():
     now = datetime.now(timezone.utc)
